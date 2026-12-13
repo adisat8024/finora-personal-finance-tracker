@@ -13,7 +13,7 @@ export function IncomePage() {
   const [incomeType, setIncomeType] = useState('salary');
   const [source, setSource] = useState('');
   const [amount, setAmount] = useState('');
-  const [tds, setTds] = useState('0');
+  const [tds, setTds] = useState('');
   const [incomeDate, setIncomeDate] = useState(getTodayIST());
   const [status, setStatus] = useState('received');
   const [bankId, setBankId] = useState('');
@@ -184,7 +184,7 @@ export function MonthlySummaryPage() {
   const [monthKey, setMonthKey] = useState(getTodayIST().slice(0, 7));
   const [salary, setSalary] = useState('');
   const [totalExpenses, setTotalExpenses] = useState('');
-  const [additionalIncome, setAdditionalIncome] = useState('0');
+  const [additionalIncome, setAdditionalIncome] = useState('');
   const [remarks, setRemarks] = useState('');
 
   const { data: summaries = [] } = useQuery({
