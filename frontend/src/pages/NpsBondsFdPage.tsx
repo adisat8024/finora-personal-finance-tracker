@@ -24,10 +24,10 @@ export function NpsBondsFdPage() {
   const [newPran, setNewPran] = useState('');
   const [newTier, setNewTier] = useState('Tier I');
   const [newPfm, setNewPfm] = useState('');
-  const [newEquity, setNewEquity] = useState('50');
-  const [newCorporateDebt, setNewCorporateDebt] = useState('30');
-  const [newGovtSec, setNewGovtSec] = useState('20');
-  const [newCorpus, setNewCorpus] = useState('0');
+  const [newEquity, setNewEquity] = useState('');
+  const [newCorporateDebt, setNewCorporateDebt] = useState('');
+  const [newGovtSec, setNewGovtSec] = useState('');
+  const [newCorpus, setNewCorpus] = useState('');
   const [npsSchemeSearchById, setNpsSchemeSearchById] = useState<Record<number, string>>({});
   const [showAddBond, setShowAddBond] = useState(false);
   const [bondName, setBondName] = useState('');
@@ -51,8 +51,8 @@ export function NpsBondsFdPage() {
   const [rdRate, setRdRate] = useState('');
   const [rdStart, setRdStart] = useState(getTodayIST());
   const [rdMaturityDate, setRdMaturityDate] = useState('');
-  const [rdDeposited, setRdDeposited] = useState('0');
-  const [rdValue, setRdValue] = useState('0');
+  const [rdDeposited, setRdDeposited] = useState('');
+  const [rdValue, setRdValue] = useState('');
   const [showAddOther, setShowAddOther] = useState(false);
   const [otherClass, setOtherClass] = useState('ppf');
   const [otherName, setOtherName] = useState('');
@@ -61,7 +61,7 @@ export function NpsBondsFdPage() {
   const [otherLiquidity, setOtherLiquidity] = useState('not_immediate');
   const [otherMaturity, setOtherMaturity] = useState('');
   const [otherNotes, setOtherNotes] = useState('');
-  const [otherRate, setOtherRate] = useState('7.1');
+  const [otherRate, setOtherRate] = useState('');
   const [otherUnits, setOtherUnits] = useState('');
   const [otherUnitPrice, setOtherUnitPrice] = useState('');
   const [otherKarat, setOtherKarat] = useState('24');
