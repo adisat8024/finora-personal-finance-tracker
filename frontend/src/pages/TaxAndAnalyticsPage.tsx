@@ -14,12 +14,12 @@ export function TaxManagementPage() {
   const [fy, setFy] = useState(getCurrentIndianFY());
   const [regime, setRegime] = useState<'new' | 'old'>('new');
   const [salary, setSalary] = useState('');
-  const [otherInc, setOtherInc] = useState('0');
-  const [stcg, setStcg] = useState('0');
-  const [ltcg, setLtcg] = useState('0');
-  const [ded80c, setDed80c] = useState('0');
-  const [dedNps, setDedNps] = useState('0');
-  const [tds, setTds] = useState('0');
+  const [otherInc, setOtherInc] = useState('');
+  const [stcg, setStcg] = useState('');
+  const [ltcg, setLtcg] = useState('');
+  const [ded80c, setDed80c] = useState('');
+  const [dedNps, setDedNps] = useState('');
+  const [tds, setTds] = useState('');
 
   const { data: records = [] } = useQuery({ queryKey: ['tax-records'], queryFn: () => apiFetch<any[]>('/tax') });
 
