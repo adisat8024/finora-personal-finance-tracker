@@ -16,7 +16,7 @@ export function StocksPage() {
   const [sector, setSector] = useState('IT');
   const [qty, setQty] = useState('');
   const [price, setPrice] = useState('');
-  const [charges, setCharges] = useState('0');
+  const [charges, setCharges] = useState('');
   const [buyDate, setBuyDate] = useState(getTodayIST());
   const [bankId, setBankId] = useState('');
 
