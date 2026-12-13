@@ -2,6 +2,7 @@ from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 from functools import lru_cache
 from typing import List
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from pydantic import model_validator
@@ -22,7 +23,7 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
 
     DATABASE_URL: str = "postgresql+asyncpg://wealthpulse:wealthpulse_secret_change_me@localhost:5432/wealthpulse_db"
-    DATABASE_URL_SYNC: str = "postgresql+psycopg2://wealthpulse:wealthpulse_secret_change_me@localhost:5432/wealthpulse_db"
+    DATABASE_URL_SYNC: str = ""
 
     CORS_ORIGINS: List[str] = [
         "http://localhost:5173",
@@ -44,6 +45,27 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def require_production_secret(self):
+        # Railway supplies a standard postgresql:// DATABASE_URL. Normalize it
+        # for the async application engine and derive the sync URL used by Alembic
+        # unless an explicit sync URL was configured.
+        self.DATABASE_URL = self._with_driver(self.DATABASE_URL, "asyncpg")
+        if self.DATABASE_URL_SYNC:
+            self.DATABASE_URL_SYNC = self._with_driver(self.DATABASE_URL_SYNC, "psycopg2")
+        else:
+            self.DATABASE_URL_SYNC = self.DATABASE_URL.replace(
+                "+asyncpg://", "+psycopg2://", 1
+            )
+
+        if self.APP_ENV.lower() == "production":
+            db_hosts = {
+                urlsplit(self.DATABASE_URL).hostname,
+                urlsplit(self.DATABASE_URL_SYNC).hostname,
+            }
+            if db_hosts.intersection({"localhost", "127.0.0.1", "::1"}):
+                raise ValueError(
+                    "Production database URL points to localhost. Configure DATABASE_URL and DATABASE_URL_SYNC to use the hosted PostgreSQL service, or leave DATABASE_URL_SYNC empty to derive it."
+                )
+
         if self.APP_ENV.lower() == "production" and (
             self.DEBUG
             or len(self.SECRET_KEY) < 32
@@ -52,6 +74,19 @@ class Settings(BaseSettings):
         ):
             raise ValueError("Production requires DEBUG=false and a unique SECRET_KEY of at least 32 characters")
         return self
+
+    @staticmethod
+    def _with_driver(url: str, driver: str) -> str:
+        """Normalize common PostgreSQL URL formats to the requested SQLAlchemy driver."""
+        for prefix in (
+            "postgres://",
+            "postgresql://",
+            "postgresql+asyncpg://",
+            "postgresql+psycopg2://",
+        ):
+            if url.startswith(prefix):
+                return f"postgresql+{driver}://{url[len(prefix):]}"
+        return url
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
