@@ -20,18 +20,18 @@ export function LiabilitiesPage() {
   const [emi, setEmi] = useState('');
   const [totalPayable, setTotalPayable] = useState('');
   const [interestRate, setInterestRate] = useState('');
-  const [gstTotal, setGstTotal] = useState('0');
-  const [processingFee, setProcessingFee] = useState('0');
-  const [dueDay, setDueDay] = useState('5');
+  const [gstTotal, setGstTotal] = useState('');
+  const [processingFee, setProcessingFee] = useState('');
+  const [dueDay, setDueDay] = useState('');
   const [startDate, setStartDate] = useState(getTodayIST());
-  const [tenure, setTenure] = useState('12');
+  const [tenure, setTenure] = useState('');
   const [selectedLiability, setSelectedLiability] = useState<number | null>(null);
   const [paymentDate, setPaymentDate] = useState(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()));
   const [bankAccountId, setBankAccountId] = useState('');
   const [principalComponent, setPrincipalComponent] = useState('');
   const [interestComponent, setInterestComponent] = useState('');
-  const [gstComponent, setGstComponent] = useState('0');
-  const [otherCharges, setOtherCharges] = useState('0');
+  const [gstComponent, setGstComponent] = useState('');
+  const [otherCharges, setOtherCharges] = useState('');
   const [editingInstallment, setEditingInstallment] = useState<number | null>(null);
 
   const { data: liabilities = [] } = useQuery({
@@ -63,7 +63,7 @@ export function LiabilitiesPage() {
     onSuccess: (_data, variables) => {
       showToast(variables.installmentId ? 'EMI payment updated' : 'Liability payment recorded');
       setEditingInstallment(null);
-      setPrincipalComponent(''); setInterestComponent(''); setGstComponent('0'); setOtherCharges('0');
+      setPrincipalComponent(''); setInterestComponent(''); setGstComponent(''); setOtherCharges('');
       qc.invalidateQueries({ queryKey: ['liabilities'] });
       qc.invalidateQueries({ queryKey: ['installments', variables.liabilityId] });
       qc.invalidateQueries({ queryKey: ['bank-accounts'] });
