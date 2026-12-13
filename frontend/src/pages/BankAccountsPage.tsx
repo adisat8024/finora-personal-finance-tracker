@@ -13,7 +13,7 @@ export function BankAccountsPage() {
   const [bankName, setBankName] = useState('');
   const [nickname, setNickname] = useState('');
   const [accType, setAccType] = useState('savings');
-  const [openingBalance, setOpeningBalance] = useState('0');
+  const [openingBalance, setOpeningBalance] = useState('');
   const [selectedAccountId, setSelectedAccountId] = useState<number | null>(null);
   const [adjustedBalance, setAdjustedBalance] = useState('');
   const [adjustmentDate, setAdjustmentDate] = useState(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()));
